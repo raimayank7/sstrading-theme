@@ -782,6 +782,13 @@ button,input,select,textarea,optgroup{font-family:inherit}
   /* guided tour buttons */
   .tour-skip,.tour-nav .btn{min-height:44px}
   .tour-skip{padding:0 6px}
+  .lang-switch button{min-height:44px}
+  .nav-toggle{min-width:44px;min-height:44px}
+  .site-header .pref-src-head{min-width:44px!important;height:44px!important}
+  .contact-card a,.post-body .model-line a{min-height:44px;display:inline-flex;align-items:center}
+  .brand-more{min-height:44px}
+  .qmode button{min-height:44px}
+  .site-footer .ns-credit{display:inline-flex;align-items:center;min-height:44px}
 }
 /* Help joins the bottom bar (Call / WhatsApp / Get Quote / Help) where that bar is shown */
 .mbar .m-help{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;border:0;background:#fff;
