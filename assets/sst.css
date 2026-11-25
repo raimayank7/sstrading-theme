@@ -749,3 +749,48 @@ button,input,select,textarea,optgroup{font-family:inherit}
 @media (max-width:760px){.nf-tiles{grid-template-columns:1fr 1fr}}
 @media (max-width:480px){.nf-card{padding:28px 16px 24px}.nf-search{flex-direction:column}.nf-search .btn,.nf-acts .btn{width:100%}}
 @media (max-width:380px){.btn{white-space:normal;text-align:center;max-width:100%}}   /* long button labels wrap on 320 px phones */
+
+/* ==========================================================
+   Phone layout (P7, 2026-11-26): phones up to 600 px only; desktop is unchanged.
+   Buttons stack full width (no squeezed 3-line pills), every tap target is at least 44 px,
+   the brand strip becomes a row you swipe with your thumb, and Help sits in the bottom bar.
+   ========================================================== */
+@media (max-width:600px){
+  /* paired buttons: one per row, full width, label on one or two lines */
+  .hero-cta,.qform-actions,.cta-band .btns{flex-direction:column;align-items:stretch}
+  .hero-cta .btn,.qform-actions .btn,.cta-band .btns .btn{flex:none;width:100%;white-space:normal;text-align:center;min-height:52px}
+  .btn{min-height:44px}
+  .btn-sm{min-height:44px;padding-top:.75em;padding-bottom:.75em}
+  .part-actions .btn{min-height:44px}
+  /* top bar: phone link and language buttons are 44 px tall */
+  .topbar .container{min-height:48px}
+  .topbar-l a{min-height:44px}
+  .lang-switch button{min-height:40px;min-width:44px}
+  /* brand strip: no running ribbon, swipe it instead (each logo snaps into place) */
+  .brand-marquee{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin:0 -16px;padding:8px 16px 14px;-webkit-mask-image:none;mask-image:none}
+  .brand-marquee::-webkit-scrollbar{display:none}
+  .brand-track{animation:none;gap:12px}
+  .brand-track .bt[aria-hidden]{display:none}   /* the second copy only fed the endless ribbon */
+  .bt{scroll-snap-align:start;width:136px;height:100px}
+  .bt:hover{transform:none}
+  /* footer: contact and menu links big enough for a thumb */
+  .f-contact a,.site-footer li>a{display:inline-flex;align-items:center;min-height:44px}
+  .f-contact li{align-items:center}
+  .to-top{width:44px;height:44px}
+  .help-btn{min-height:44px}
+  /* guided tour buttons */
+  .tour-skip,.tour-nav .btn{min-height:44px}
+  .tour-skip{padding:0 6px}
+}
+/* Help joins the bottom bar (Call / WhatsApp / Get Quote / Help) where that bar is shown */
+.mbar .m-help{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:60px;border:0;background:#fff;
+  font:600 .8rem var(--body);color:var(--navy);cursor:pointer;border-left:1px solid var(--line)}
+.mbar .m-help b{width:22px;height:22px;border-radius:50%;background:var(--amber);color:var(--navy);display:grid;place-items:center;font:700 .85rem var(--head)}
+.mbar .m-help[aria-expanded=true]{background:var(--bg-2)}
+@media (max-width:480px){
+  .has-mhelp .mbar{grid-template-columns:repeat(4,1fr)}
+  .has-mhelp .help-btn{display:none}
+  .has-mhelp .help-panel{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}
+  .mbar a{font-size:.78rem}
+}

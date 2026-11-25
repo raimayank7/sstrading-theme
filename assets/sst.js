@@ -355,7 +355,8 @@
   }
   function visible(el) { var r = el && el.getBoundingClientRect(); return r && r.width > 0 && r.height > 0; }
   function tour(kind) {
-    var steps = (TOURS[kind] || []).filter(function (s) { return visible($(s[0])); });
+    var steps = (TOURS[kind] || []).map(function (s) { return s[0] === '.help-btn' && visible($('.m-help')) ? ['.m-help', s[1]] : s; })
+      .filter(function (s) { return visible($(s[0])); });
     if (!steps.length) return;
     var dim = document.createElement('div'), spot = document.createElement('div'), tip = document.createElement('div');
     dim.className = 'tour-dim'; spot.className = 'tour-spot'; tip.className = 'tour-tip';
@@ -418,7 +419,15 @@
     document.body.appendChild(btn); document.body.appendChild(panel);
     waLinks(panel);
     rotateLines();
-    var toggle = function (open) { panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+    /* phones (P7): Help also sits in the bottom bar (Call / WhatsApp / Get Quote / Help), so the floating pill never covers a card */
+    var bar = $('.mbar'), mh = null;
+    if (bar && !$('.m-help', bar)) {
+      mh = document.createElement('button'); mh.type = 'button'; mh.className = 'm-help';
+      mh.setAttribute('aria-expanded', 'false'); mh.innerHTML = '<b>?</b>Help';
+      bar.appendChild(mh); document.body.classList.add('has-mhelp');
+      mh.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
+    }
+    var toggle = function (open) { panel.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); if (mh) mh.setAttribute('aria-expanded', open ? 'true' : 'false'); };
     btn.addEventListener('click', function () { toggle(!panel.classList.contains('open')); });
     $('.help-close', panel).addEventListener('click', function () { toggle(false); });
     var t = $('[data-tour]', panel);
