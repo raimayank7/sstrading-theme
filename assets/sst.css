@@ -801,3 +801,18 @@ button,input,select,textarea,optgroup{font-family:inherit}
   .has-mhelp .help-panel{left:12px;right:12px;width:auto;bottom:calc(72px + env(safe-area-inset-bottom))}
   .mbar a{font-size:.78rem}
 }
+
+/* Audit 3 Dec 2026 */
+/* easier to read: WhatsApp buttons a darker green under white text, grey text a step darker (WCAG AA 4.5:1) */
+:root{--ink-3:#5b6470}
+.btn-wa,.fab-wa,.m-wa,.part-add[aria-pressed=true]{background:#11803f;border-color:#11803f}
+.btn-wa:hover{background:#0e6e36}
+/* orange labels on white sections: a dark amber that reads well (the bright amber stays on the dark navy bands) */
+.split .eyebrow{color:#9a5800}
+.msg i{color:#54656f}
+/* the shop's tag line under the name: 12 px on small phones too */
+.brand-tag{font-size:max(.75rem,12px)}
+/* the floating Help and WhatsApp buttons must not cover the © line at the end of the page */
+.site-footer{padding-bottom:88px}
+/* keyboard: search and filter boxes show focus */
+input[type=search]:focus-visible,input[type=text]:focus-visible{outline:2px solid var(--amber-ink);outline-offset:2px}

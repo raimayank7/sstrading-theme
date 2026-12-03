@@ -254,6 +254,7 @@
     if (hit) {
       if (hit.hidden) pick('all');
       hit.classList.add('is-target');
+      if (hit.getAttribute('data-name')) document.title = hit.getAttribute('data-name') + ' | ' + document.title;   // each ?part= link gets its own title (audit 3 Dec 2026)
       var toPart = function () { hit.scrollIntoView({ block: 'center', behavior: 'instant' }); };
       setTimeout(toPart, 80);
       window.addEventListener('load', toPart);   // again once fonts and photos have settled the layout
